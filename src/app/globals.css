@@ -1,0 +1,287 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  /* QCR Primary Colors */
+  --color-primary-red-100: #FF4A4F;
+  --color-primary-red-75: #FF777B;
+  --color-primary-red-hover: #F44045;
+  --color-primary-indigo-75: #52445C;
+  --color-primary-indigo-50: #8B8292;
+  --color-primary-blue: #27559B;
+  
+  /* QCR Topic Colors */
+  --color-topic-general: #5CD09F;
+  --color-topic-general-text: #209865;
+  --color-topic-general-fill: #DFF1EC;
+  --color-topic-general-border: #9DE0C5;
+  --color-topic-qml: #4BA0DE;
+  --color-topic-qml-text: #3A7FB1;
+  --color-topic-qml-fill: #DCEAF5;
+  --color-topic-qml-border: #93C5EA;
+  --color-topic-graph: #C651EF;
+  --color-topic-graph-text: #7C3C9E;
+  --color-topic-graph-fill: #EFDEF8;
+  --color-topic-graph-border: #DA97F3;
+  --color-topic-sampling: #FF7575;
+  --color-topic-sampling-text: #E55454;
+  --color-topic-sampling-fill: #F7E4E6;
+  --color-topic-sampling-border: #FBACAD;
+  --color-topic-simulation: #6A4BEA;
+  --color-topic-simulation-text: #6857AC;
+  --color-topic-simulation-fill: #E1DDF7;
+  --color-topic-simulation-border: #A594F0;
+  --color-topic-optimization: #E59449;
+  --color-topic-optimization-text: #936031;
+  --color-topic-optimization-fill: #F3E8DF;
+  --color-topic-optimization-border: #ECBE94;
+  
+  /* QCR Background Colors */
+  --color-bg-main: #F6F7F9;
+  --color-bg-secondary: #F9FAFB;
+  --color-bg-disabled: #EDEEF0;
+  --color-bg-tag: #D5E4FB;
+  
+  /* QCR Border Colors */
+  --color-border-normal: #DADADA;
+  --color-border-dark: #CCCCCC;
+  --color-border-tag: #BCD4F9;
+  
+  /* QCR Text Colors */
+  --color-text-title: #52445C;
+  --color-text-normal: #413D43;
+  --color-text-subtext: #757575;
+  --color-text-placeholder: #8B8292;
+  --color-text-tag: #48648E;
+  
+  /* Updated shadcn mappings to QCR colors */
+  --color-primary: var(--color-primary-red-100);
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: var(--color-bg-secondary);
+  --color-secondary-foreground: var(--color-text-normal);
+  --color-muted: var(--color-bg-disabled);
+  --color-muted-foreground: var(--color-text-subtext);
+  --color-accent: var(--color-bg-tag);
+  --color-accent-foreground: var(--color-text-tag);
+  --color-destructive: var(--color-primary-red-100);
+  --color-border: var(--color-border-normal);
+  --color-input: var(--color-border-normal);
+  --color-ring: var(--color-primary-red-100);
+  --color-card: #FFFFFF;
+  --color-card-foreground: var(--color-text-normal);
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: var(--color-text-normal);
+  
+  /* Chart Colors using QCR palette */
+  --color-chart-1: var(--color-primary-red-100);
+  --color-chart-2: var(--color-topic-general);
+  --color-chart-3: var(--color-topic-qml);
+  --color-chart-4: var(--color-topic-graph);
+  --color-chart-5: var(--color-topic-simulation);
+  
+  /* Sidebar colors */
+  --color-sidebar: #FFFFFF;
+  --color-sidebar-foreground: var(--color-text-normal);
+  --color-sidebar-primary: var(--color-primary-red-100);
+  --color-sidebar-primary-foreground: #FFFFFF;
+  --color-sidebar-accent: var(--color-bg-secondary);
+  --color-sidebar-accent-foreground: var(--color-text-normal);
+  --color-sidebar-border: var(--color-border-normal);
+  --color-sidebar-ring: var(--color-primary-red-100);
+  
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.6rem;
+  --background: #F6F7F9;
+  --foreground: #413D43;
+  --card: #FFFFFF;
+  --card-foreground: #413D43;
+  --popover: #FFFFFF;
+  --popover-foreground: #413D43;
+  --primary: #FF4A4F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F9FAFB;
+  --secondary-foreground: #413D43;
+  --muted: #EDEEF0;
+  --muted-foreground: #757575;
+  --accent: #D5E4FB;
+  --accent-foreground: #48648E;
+  --destructive: #FF4A4F;
+  --border: #DADADA;
+  --input: #DADADA;
+  --ring: #FF4A4F;
+  --chart-1: #FF4A4F;
+  --chart-2: #5CD09F;
+  --chart-3: #4BA0DE;
+  --chart-4: #C651EF;
+  --chart-5: #6A4BEA;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #413D43;
+  --sidebar-primary: #FF4A4F;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F9FAFB;
+  --sidebar-accent-foreground: #413D43;
+  --sidebar-border: #DADADA;
+  --sidebar-ring: #FF4A4F;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* QCR Typography - Manrope Font */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/manrope/v15/xn7gYHE41ni1AdIRggexSvfedN4.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  html {
+    font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.6px;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,0.08) 1px, transparent 0);
+    background-size: 20px 20px;
+    font-family: inherit;
+    color: #413D43;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1 {
+    color: #52445C;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  
+  /* Smooth transitions for interactive elements */
+  a, button, input, textarea, select {
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+  }
+  
+  button:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  
+  button:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  
+  a:hover {
+    opacity: 0.8;
+  }
+}
+
+@layer components {
+  
+  .maturity-pipeline {
+    @apply space-y-6;
+  }
+  
+  .pipeline-flow {
+    @apply flex items-center gap-4 overflow-x-auto pb-4;
+  }
+  
+  .pipeline-stage {
+    @apply min-w-0 flex-1 space-y-3;
+  }
+  
+  .stage-content {
+    @apply text-center p-4 bg-white rounded-lg border shadow-sm;
+  }
+  
+  .stage-name {
+    @apply font-semibold text-gray-900;
+  }
+  
+  .stage-count {
+    @apply text-2xl font-bold text-blue-600;
+  }
+  
+  .stage-percentage {
+    @apply text-sm text-muted-foreground;
+  }
+  
+  .pipeline-arrow {
+    @apply text-2xl text-gray-400 flex-shrink-0;
+  }
+  
+  .chart-container {
+    @apply space-y-4;
+  }
+  
+  .chart-title {
+    @apply text-lg font-semibold text-gray-900;
+  }
+  
+  .chart-insight {
+    @apply bg-gray-50 rounded-lg p-4 border text-sm text-gray-700;
+  }
+  
+  .evidence-narratives .grid {
+    @apply gap-6;
+  }
+  
+  .research-analysis {
+    @apply space-y-8;
+  }
+  
+  .data-footer {
+    @apply border-t bg-white/80 backdrop-blur-sm;
+  }
+}

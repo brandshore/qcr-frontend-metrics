@@ -1,0 +1,16 @@
+# Git
+.git
+.github
+
+# Node
+**/node_modules/
+**/dist
+npm-debug.log
+.coverage
+.coverage.*
+
+# Next.js
+.next
+
+# Others
+.DS_Store
